@@ -95,6 +95,6 @@
     } catch (e) { console.warn('No se pudo abrir la vista 3D:', e); caja.querySelector('canvas')?.remove(); visor = null; sin3D(); }
     const pedido = q.get('lote'); if (lotes[pedido]) abrir(pedido);
   }
-  const fuentes = document.fonts ? Promise.all([document.fonts.load('400 40px Anton', 'A'), document.fonts.load('600 40px Poppins', '1')]) : Promise.resolve();
+  const fuentes = document.fonts ? Promise.all([document.fonts.load('800 40px "Mona Sans"', 'A'), document.fonts.load('600 40px "Hanken Grotesk"', '1'), document.fonts.load('700 40px "Hanken Grotesk"', '1')]) : Promise.resolve();
   Promise.race([fuentes, new Promise((r) => setTimeout(r, 1500))]).then(iniciar, iniciar);
 })();

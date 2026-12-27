@@ -90,7 +90,7 @@ window.crearVisor3D = function (caja, planos, lotes, alTocar, alMover = () => {}
     const s = new T.Sprite(new T.SpriteMaterial({ map: t, transparent: true, depthWrite: false, fog: false })); s.scale.set(alto * r, alto, 1); return s;
   };
   planos.calles.forEach(({ nombre, en, dir }) => {
-    const { t, r } = rotulo(nombre, '#5546b5', '600 84px Poppins, sans-serif');
+    const { t, r } = rotulo(nombre, '#5546b5', '600 84px "Hanken Grotesk", sans-serif');
     const m = new T.Mesh(new T.PlaneGeometry(4.4 * r, 4.4).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
     const d = dir[0] < 0 ? [-dir[0], -dir[1]] : dir;
     m.rotation.y = Math.atan2(-d[1], d[0]); m.position.set(en[0], 0.15, en[1]); escena.add(m);
@@ -122,7 +122,7 @@ window.crearVisor3D = function (caja, planos, lotes, alTocar, alMover = () => {}
   // Letras de manzana acostadas en el piso; giran para leerse siempre de frente
   const lugares = window.AV.letras(planos), giratorias = [];
   for (const mz in lugares) {
-    const { t, r } = rotulo(mz, '#403299', '400 104px Anton, sans-serif');
+    const { t, r } = rotulo(mz, '#403299', '800 104px "Mona Sans", sans-serif');
     const m = new T.Mesh(new T.PlaneGeometry(11 * r, 11).rotateX(-Math.PI / 2), new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
     m.position.set(lugares[mz][0], 0.25, lugares[mz][1]); escena.add(m); giratorias.push(m);
   }
@@ -176,7 +176,7 @@ window.crearVisor3D = function (caja, planos, lotes, alTocar, alMover = () => {}
       const tinta = fijas[id] ? '#ffffff' : apagado ? '#a9a3cf' : '#1b1642';
       if (z.tinta !== tinta) {
         z.tinta = tinta; if (z.r) { escena.remove(z.r); z.r.material.dispose(); }
-        z.r = cartel(String(window.AV.partes(id).n), tinta, '600 92px Poppins, sans-serif', 4.6); { const c = fijas[id]?.userData.centro || z.c; z.r.position.set(c[0], 3, c[1]); } if (fijas[id]) { z.r.material.depthTest = false; z.r.renderOrder = 2; } escena.add(z.r);
+        z.r = cartel(String(window.AV.partes(id).n), tinta, '700 92px "Hanken Grotesk", sans-serif', 4.6); { const c = fijas[id]?.userData.centro || z.c; z.r.position.set(c[0], 3, c[1]); } if (fijas[id]) { z.r.material.depthTest = false; z.r.renderOrder = 2; } escena.add(z.r);
       }
     }
     activo = true; pedir();

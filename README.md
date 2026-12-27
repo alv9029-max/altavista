@@ -9,4 +9,4 @@ Es una web estática: se abre `index.html` y no necesita instalación.
 - `datos/lotes.js`: estado de cada lote (disponible, reservado o vendido)
 - `config.js`: número de WhatsApp
 
-La maqueta usa [three.js](https://threejs.org) (licencia MIT). Las fotos de Anta y sus licencias figuran en el pie de la portada.
+Las tipografías son Mona Sans y Hanken Grotesk (licencia SIL OFL 1.1). La maqueta usa [three.js](https://threejs.org) (licencia MIT). Las fotos de Anta y sus licencias figuran en el pie de la portada.
