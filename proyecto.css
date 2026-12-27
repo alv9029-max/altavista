@@ -120,7 +120,7 @@ tbody button:active{transform:scale(.96)}
   .pedir,tbody button{padding-inline:.8rem}
 }
 @media (max-width:640px){#mas{width:100%}}
-@media (max-width:350px){tbody th,tbody td,thead th{padding-inline:.3rem}.pedir,tbody button{padding-inline:.6rem}}
+@media (max-width:350px){tbody th{white-space:nowrap}tbody th,tbody td,thead th{padding-inline:.25rem}.pedir,tbody button{padding-inline:.5rem}#filtros button{padding:.6rem .5rem;min-width:0;font-size:.875rem}}
 @media (prefers-reduced-motion:no-preference){
   .cabeza p{opacity:0;transform:translateY(22px);animation:sube 800ms var(--salida) 260ms forwards}
   #filtros button{animation:entra 700ms var(--salida) backwards}
