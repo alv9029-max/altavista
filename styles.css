@@ -220,7 +220,7 @@ summary::-webkit-details-marker{display:none}
   .js .trazo path{stroke-dashoffset:1}
 }
 /* De la portada a la maqueta, el nombre del proyecto viaja de una página a otra */
-@view-transition{navigation:auto}
+
 ::view-transition-group(*){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:320ms}
 @media (prefers-reduced-motion:no-preference){
