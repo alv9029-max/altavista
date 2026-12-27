@@ -16,6 +16,9 @@
     };
   });
 
+  // Suma de los tres proyectos, junto a los colores de las maquetas
+  if (window.LOTES) { const c = { disponible: 0, reservado: 0, vendido: 0 }; Object.values(window.LOTES.proyectos).forEach((p) => { const n = window.AV.contar(p.lotes); for (const e in c) c[e] += n[e]; }); document.querySelectorAll('.leyenda li').forEach((li) => { li.querySelector('b').textContent = c[li.dataset.e]; }); }
+
   // Precio desde el que se vende en cada proyecto
   if (window.LOTES) {
     const P = Object.values(window.LOTES.proyectos).filter((p) => p.desde).sort((a, b) => a.desde - b.desde), S = window.AV.soles;
@@ -48,6 +51,10 @@
   proyecto.addEventListener('change', pintar);
   pintar();
 
+  // La barra se esconde al bajar y vuelve al subir
+  const barra = $('.bar'); let antes = scrollY;
+  addEventListener('scroll', () => { const y = scrollY, lejos = y > innerHeight * 0.9; if (Math.abs(y - antes) < 6 && lejos) return; barra.classList.toggle('fija', lejos); barra.classList.toggle('ver', lejos && y < antes); if (lejos && y > antes) menu.open = false; antes = y; }, { passive: true });
+
   // Menú del celular: se cierra al elegir, con Escape o al tocar fuera
   const menu = $('.menu');
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
@@ -55,8 +62,7 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
 
   // Entradas, una sola vez
-  document.querySelectorAll('.hoja li').forEach((li, i) => li.style.setProperty('--n', i));
-  const piezas = document.querySelectorAll('[data-reveal],[data-open],.proy,.hoja');
+  const piezas = document.querySelectorAll('[data-reveal],[data-open],.proy');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); e.target.querySelector?.('.libres')?.contar?.(); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     piezas.forEach((p) => io.observe(p));

@@ -6,7 +6,7 @@
 <title>Altavista Proyecto S.A.C. | Lotes en Anta, Cusco</title>
 <meta name="description" content="Lotes y terrenos en Anta, Cusco. Proyectos Buenaventura, Sol Naciente y Andenes. Conoce los pasos de la compra y agenda tu visita por WhatsApp.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#403299">
+<meta name="theme-color" content="#151033">
 <meta property="og:title" content="Altavista | Lotes en Anta, Cusco">
 <meta property="og:description" content="Caminamos contigo hacia tu propiedad soñada.">
 <meta property="og:image" content="img/banner-original.jpg">
@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="styles.css">
 <script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
+<body class="portada">
 <a class="skip" href="#contenido">Ir al contenido</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -52,7 +52,7 @@
 <main id="contenido">
 
 <section class="hero" id="inicio">
-  <div class="hero-photo"><img src="img/anta-pampa-zurite.jpg" width="1599" height="899" alt="La pampa de Anta vista desde Zurite, con cerros al fondo y techos de teja" fetchpriority="high"></div>
+  <div class="hero-photo"><picture><source media="(max-width:640px)" srcset="img/portada-celular.webp"><img src="img/portada.webp" srcset="img/portada-media.webp 1400w, img/portada.webp 2400w" sizes="100vw" width="2400" height="1216" alt="Cerros nevados y bosques en Mollepata, provincia de Anta" fetchpriority="high"></picture></div>
   <div class="hero-row">
     <div class="hero-text">
       <p class="lead" data-rise style="--i:1">Lotes en Anta, Cusco. <span>Caminamos contigo hacia tu propiedad soñada.</span></p>
@@ -63,37 +63,36 @@
 </section>
 
 <section class="proyectos" id="proyectos">
-  <h2 data-reveal>Tres proyectos en Anta</h2>
-  <article class="proy proy-aventura">
-    <svg viewBox="0 0 900 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <path fill="#cfcbe8" d="M0 420V250L170 130 300 225 470 122 640 215 760 140 900 235V420Z"/>
-      <path fill="#7a6fc4" d="M0 420V330Q200 230 430 300T900 260V420Z"/>
-      <path fill="#403299" d="M0 420V385Q260 320 520 365T900 335V420Z"/>
-      <path class="senda" pathLength="1" fill="none" stroke="#b8ff4d" stroke-width="20" stroke-linejoin="round" d="M330 430C430 380 640 400 620 350S430 320 520 285 690 270 670 232"/>
-      <path fill="#b8ff4d" d="M670 150 722 212H704V240H636V212H618Z"/>
-    </svg>
-    <div><h3 style="view-transition-name:p-buenaventura">Buenaventura</h3><p class="desde" data-desde="buenaventura"></p><p class="libres" data-libres="buenaventura"></p><a class="btn btn-oscuro" href="proyecto.html?p=buenaventura">Ver los lotes en 3D</a> <a class="btn btn-claro" data-wa="Hola Altavista, quiero información y precios del proyecto Buenaventura." href="https://wa.me/51915032893">Consultar por WhatsApp</a></div>
+  <div class="proyectos-intro">
+    <h2 data-reveal>Tres proyectos en Anta</h2>
+    <div data-reveal style="--d:90ms">
+      <p>Cada maqueta sale del plano del proyecto. Las piezas más altas son los lotes que todavía puedes comprar.</p>
+      <ul class="leyenda"><li data-e="disponible"><i></i>Disponibles <b></b></li><li data-e="reservado"><i></i>Reservados <b></b></li><li data-e="vendido"><i></i>Vendidos <b></b></li></ul>
+    </div>
+  </div>
+  <article class="proy">
+    <a class="proy-maqueta" data-maqueta="buenaventura" href="proyecto.html?p=buenaventura" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
+    <h3 style="view-transition-name:p-buenaventura">Buenaventura</h3>
+    <div class="proy-pie">
+      <div><p class="desde" data-desde="buenaventura"></p><p class="libres" data-libres="buenaventura"></p></div>
+      <p class="proy-acciones"><a class="btn" href="proyecto.html?p=buenaventura">Ver los lotes en 3D</a> <a class="enlace" data-wa="Hola Altavista, quiero información y precios del proyecto Buenaventura." href="https://wa.me/51915032893">Consultar por WhatsApp</a></p>
+    </div>
   </article>
-  <article class="proy proy-sol">
-    <svg viewBox="0 0 900 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <g class="sol"><circle cx="600" cy="250" r="165" fill="#fff"/><circle cx="600" cy="250" r="112" fill="#b8ff4d"/></g>
-      <path fill="#7a6fc4" d="M0 420V345L310 330 450 215 590 310 720 225 900 320V420Z"/>
-      <path fill="#403299" d="M0 420V375L220 320 400 370 620 305 800 365 900 340V420Z"/>
-    </svg>
-    <div><h3 style="view-transition-name:p-sol-naciente">Sol Naciente</h3><p class="desde" data-desde="sol-naciente"></p><p class="libres" data-libres="sol-naciente"></p><a class="btn btn-oscuro" href="proyecto.html?p=sol-naciente">Ver los lotes en 3D</a> <a class="btn btn-claro" data-wa="Hola Altavista, quiero información y precios del proyecto Sol Naciente." href="https://wa.me/51915032893">Consultar por WhatsApp</a></div>
+  <article class="proy">
+    <a class="proy-maqueta" data-maqueta="sol-naciente" href="proyecto.html?p=sol-naciente" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
+    <h3 style="view-transition-name:p-sol-naciente">Sol Naciente</h3>
+    <div class="proy-pie">
+      <div><p class="desde" data-desde="sol-naciente"></p><p class="libres" data-libres="sol-naciente"></p></div>
+      <p class="proy-acciones"><a class="btn" href="proyecto.html?p=sol-naciente">Ver los lotes en 3D</a> <a class="enlace" data-wa="Hola Altavista, quiero información y precios del proyecto Sol Naciente." href="https://wa.me/51915032893">Consultar por WhatsApp</a></p>
+    </div>
   </article>
-  <article class="proy proy-andenes">
-    <svg viewBox="0 0 900 420" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-      <g class="terrazas">
-        <path fill="#403299" d="M900 50H720Q650 50 650 110H900Z"/>
-        <path fill="#5546b5" d="M900 110H650Q570 110 570 172H900Z"/>
-        <path fill="#7a6fc4" d="M900 172H570Q480 172 480 234H900Z"/>
-        <path fill="#6fae1f" d="M900 234H480Q380 234 380 296H900Z"/>
-        <path fill="#8fd12a" d="M900 296H380Q270 296 270 358H900Z"/>
-        <path fill="#b8ff4d" d="M900 358H270Q150 358 150 420H900Z"/>
-      </g>
-    </svg>
-    <div><h3 style="view-transition-name:p-andenes">Andenes</h3><p class="desde" data-desde="andenes"></p><p class="libres" data-libres="andenes"></p><a class="btn" href="proyecto.html?p=andenes">Ver los lotes en 3D</a> <a class="btn btn-claro" data-wa="Hola Altavista, quiero información y precios del proyecto Andenes." href="https://wa.me/51915032893">Consultar por WhatsApp</a></div>
+  <article class="proy">
+    <a class="proy-maqueta" data-maqueta="andenes" href="proyecto.html?p=andenes" tabindex="-1" aria-hidden="true"><canvas></canvas></a>
+    <h3 style="view-transition-name:p-andenes">Andenes</h3>
+    <div class="proy-pie">
+      <div><p class="desde" data-desde="andenes"></p><p class="libres" data-libres="andenes"></p></div>
+      <p class="proy-acciones"><a class="btn" href="proyecto.html?p=andenes">Ver los lotes en 3D</a> <a class="enlace" data-wa="Hola Altavista, quiero información y precios del proyecto Andenes." href="https://wa.me/51915032893">Consultar por WhatsApp</a></p>
+    </div>
   </article>
 </section>
 
@@ -122,9 +121,9 @@
   <div class="lote-plano" data-reveal style="--d:120ms">
     <p class="area" aria-live="polite"><span id="area">160</span> m²</p>
     <svg id="plano" viewBox="-5 0 36 16" role="img" aria-label="Plano a escala de un lote de 8 por 20 metros junto a la calle">
-      <rect x="-5" y="0" width="4.200" height="16" fill="#8fd12a"/>
+      <rect x="-5" y="0" width="4.200" height="16" fill="#cfcaea"/>
       <g fill="#1b1642"><rect x="-3.900" y="9.500" width="1.800" height="4.300" rx=".5"/><rect x="-3.650" y="10.700" width="1.300" height=".8" rx=".2" fill="#b8ff4d"/></g>
-      <rect width="30" height="15" y=".5" fill="#a4ea3c"/>
+      <rect width="30" height="15" y=".5" fill="#dedaf0"/>
       <rect id="r-lote" width="30" height="15" y=".5" fill="#403299"/>
       <g id="r-cancha"><rect width="18" height="9" fill="#fff" fill-opacity=".22"/><path d="M0 0H18V9H0ZM9 0V9M6 0V9M12 0V9" fill="none" stroke="#fff" stroke-width=".12"/></g>
     </svg>
@@ -139,9 +138,9 @@
     <p data-reveal style="--d:80ms">Una pampa ancha rodeada de cerros, al oeste de la ciudad del Cusco. La provincia tiene nueve distritos: Anta, Ancahuasi, Cachimayo, Chinchaypujio, Huarocondo, Limatambo, Mollepata, Pucyura y Zurite.</p>
   </div>
   <div class="banda">
-    <figure data-open><div><img src="img/anta-killarumiyoq.jpg" width="800" height="420" loading="lazy" alt="Tallado inca en forma de media luna sobre una gran roca en Killarumiyoq"></div><figcaption><strong>Ancahuasi</strong> Killarumiyoq, la piedra de la luna</figcaption></figure>
-    <figure data-open style="--d:90ms"><div><img src="img/anta-izcuchaca-combis.jpg" width="1400" height="736" loading="lazy" alt="Combis estacionadas en un paradero de la ruta Izcuchaca Ancahuasi"></div><figcaption><strong>Izcuchaca</strong> Las combis que conectan la provincia</figcaption></figure>
-    <figure data-open style="--d:180ms"><div><img src="img/anta-limatambo.jpg" width="1500" height="1000" loading="lazy" alt="Ramas de un árbol con pequeñas flores amarillas en Limatambo"></div><figcaption><strong>Limatambo</strong> El valle cálido, en flor</figcaption></figure>
+    <figure data-open><div><img src="img/anta-huarocondo.webp" width="1800" height="1111" loading="lazy" alt="Tren azul que recorre la quebrada de Huarocondo entre cerros"></div><figcaption><strong>Huarocondo</strong> El tren que baja hacia Ollantaytambo</figcaption></figure>
+    <figure data-open style="--d:90ms"><div><img src="img/anta-zurite.webp" width="1400" height="787" loading="lazy" alt="La pampa de Anta vista desde Zurite, con cerros al fondo"></div><figcaption><strong>Zurite</strong> La pampa de Anta</figcaption></figure>
+    <figure data-open style="--d:180ms"><div><img src="img/anta-chinchaypujio.webp" width="1400" height="920" loading="lazy" alt="El pueblo de Chinchaypujio entre chacras, visto desde lo alto"></div><figcaption><strong>Chinchaypujio</strong> El pueblo entre sus chacras</figcaption></figure>
   </div>
 </section>
 
@@ -151,16 +150,11 @@
     <p data-reveal style="--d:80ms">Este es el camino completo y el lugar donde ocurre cada paso. Vamos contigo en todos.</p>
     <svg class="trazo" viewBox="122 76 256 292" aria-hidden="true"><path id="trazo" pathLength="1" d="M251.500 318V274.500H195A27 27 0 0 0 168 301.500V347.500H279A23 23 0 0 0 302 324.500V226H152Q136 224 146 209L232 105 335 226H296"/></svg>
   </div>
-  <div class="hoja" data-reveal>
-    <h3>Primero</h3>
-    <ul><li><span>Nos cuentas qué buscas</span><i></i><b>WhatsApp</b></li><li><span>Eliges día para visitar</span><i></i><b>WhatsApp</b></li></ul>
-    <h3>En la visita</h3>
-    <ul><li><span>Recorremos el lote</span><i></i><b>Anta</b></li><li><span>Medimos los linderos</span><i></i><b>Anta</b></li></ul>
-    <h3>Antes de firmar</h3>
-    <ul><li><span>Revisas la partida registral</span><i></i><b>Sunarp</b></li><li><span>Confirmas la zonificación</span><i></i><b>Municipalidad</b></li></ul>
-    <h3>Al cerrar</h3>
-    <ul><li><span>Firmas la escritura pública</span><i></i><b>Notaría</b></li><li><span>Se inscribe la compra</span><i></i><b>Sunarp</b></li></ul>
-    <p class="final"><span>Tu lote</span><b>A tu nombre</b></p>
+  <div class="pasos">
+    <div data-reveal><h3>Primero</h3><ul><li>Nos cuentas qué buscas <b>WhatsApp</b></li><li>Eliges día para visitar <b>WhatsApp</b></li></ul></div>
+    <div data-reveal><h3>En la visita</h3><ul><li>Recorremos el lote <b>Anta</b></li><li>Medimos los linderos <b>Anta</b></li></ul></div>
+    <div data-reveal><h3>Antes de firmar</h3><ul><li>Revisas la partida registral <b>Sunarp</b></li><li>Confirmas la zonificación <b>Municipalidad</b></li></ul></div>
+    <div data-reveal><h3>Al cerrar</h3><ul><li>Firmas la escritura pública <b>Notaría</b></li><li>Se inscribe la compra a tu nombre <b>Sunarp</b></li></ul></div>
   </div>
 </section>
 
@@ -187,9 +181,11 @@
 </section>
 
 <section class="contacto" id="contacto">
-  <p data-reveal>Dinos para qué quieres el lote, cuántos metros buscas y qué día puedes visitarlo.</p>
-  <h2 data-reveal style="--d:80ms"><a id="wa-grande" data-wa="Hola Altavista, quiero agendar una visita para ver lotes en Anta." href="https://wa.me/51915032893">Escríbenos por WhatsApp</a></h2>
-  <p class="numero" data-reveal style="--d:140ms"><a data-tel data-wa="Hola Altavista, quiero información sobre sus lotes en Anta." href="https://wa.me/51915032893">915 032 893</a></p>
+  <h2 data-reveal>Ven a ver tu lote</h2>
+  <div class="contacto-fila">
+    <p data-reveal style="--d:80ms">Dinos para qué lo quieres, cuántos metros buscas y qué día puedes visitarlo.</p>
+    <div data-reveal style="--d:160ms"><p class="numero"><a data-tel data-wa="Hola Altavista, quiero información sobre sus lotes en Anta." href="https://wa.me/51915032893">915 032 893</a></p><a class="btn" data-wa="Hola Altavista, quiero agendar una visita para ver lotes en Anta." href="https://wa.me/51915032893">Escribir por WhatsApp</a></div>
+  </div>
 </section>
 </main>
 
@@ -198,7 +194,7 @@
     <p class="lugares">Anta, Cusco<br>Perú</p>
     <nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#lote">Tu lote</a><a href="#anta">Anta</a><a href="#compra">La compra</a><a href="#papeles">Papeles</a><a href="#preguntas">Preguntas</a></nav>
     <details class="creditos"><summary>Créditos de las fotos</summary>
-      <p>Portada: <a href="https://commons.wikimedia.org/w/index.php?curid=191583142">Distrito de Zurite</a>, Advqm, CC0. Ancahuasi: <a href="https://commons.wikimedia.org/w/index.php?curid=73148444">PERÚ-cusco -Anta-Ancahuasi</a>, Yulicondori, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, recortada. Izcuchaca: <a href="https://commons.wikimedia.org/w/index.php?curid=149483782">Ruta Combis de Anta 2</a>, Fabco09, CC0. Limatambo: <a href="https://commons.wikimedia.org/w/index.php?curid=187626534">Vachellia macracantha</a>, desertnaturalist, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Vía Wikimedia Commons.</p>
+      <p>Portada: <a href="https://commons.wikimedia.org/w/index.php?curid=143382570">Mollepata, 2023 (07)</a>, Draceane, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Huarocondo: <a href="https://commons.wikimedia.org/w/index.php?curid=61681686">PeruRail ALCo DL535B Poroy - Ollantaytambo</a>, Kabelleger / David Gubler, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zurite: <a href="https://commons.wikimedia.org/w/index.php?curid=191583142">Distrito de Zurite</a>, Advqm, CC0. Chinchaypujio: <a href="https://commons.wikimedia.org/w/index.php?curid=81334191">Chinchaypujio as seen from Qollmay</a>, Tobias Deml, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Vía Wikimedia Commons, con recorte y ajuste de color bajo la misma licencia.</p>
     </details>
   </div>
   <p class="legal"><span>© 2026 Altavista Proyecto S.A.C.</span><a href="#inicio">Volver arriba</a></p>
@@ -208,5 +204,7 @@
 <script>document.write('<script src="datos/lotes.js?' + Date.now() + '"><\/script>')</script>
 <script src="js/comun.js"></script>
 <script src="main.js"></script>
+<script src="datos/planos.js" defer></script>
+<script src="js/maquetas.js" defer></script>
 </body>
 </html>
