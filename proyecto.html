@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lotes disponibles en Anta | Altavista</title>
+<meta name="description" content="Mira en 3D los lotes de Buenaventura, Sol Naciente y Andenes en Anta, Cusco: cuáles están disponibles y qué área tienen. Consulta el precio por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9d5f0">
+<meta property="og:title" content="Altavista | Lotes disponibles en 3D">
+<meta property="og:image" content="img/banner-original.jpg">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="proyecto.css">
+</head>
+<body class="pag-proyecto">
+<a class="skip" href="#lista">Ir a la lista de lotes</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="marca" viewBox="126 80 244 284"><path fill="currentColor" fill-rule="evenodd" d="M232 82 368 241H317V329A33 33 0 0 1 284 362H153V293A33 33 0 0 1 186 260H266V318H237V289H201A18 18 0 0 0 183 307V333H271A16 16 0 0 0 287 317V241H152A24 24 0 0 1 134 201ZM232 128 169 204Q166 211 173 211H304Z"/></symbol>
+</svg>
+<header class="bar">
+  <a class="brand" href="index.html" aria-label="Altavista Proyecto S.A.C., inicio">
+    <svg aria-hidden="true"><use href="#marca"/></svg>
+    <span>Altavista<small>Proyecto S.A.C.</small></span>
+  </a>
+  <nav class="tres" aria-label="Proyectos">
+    <a data-p="buenaventura" href="proyecto.html?p=buenaventura">Buenaventura</a>
+    <a data-p="sol-naciente" href="proyecto.html?p=sol-naciente">Sol Naciente</a>
+    <a data-p="andenes" href="proyecto.html?p=andenes">Andenes</a>
+  </nav>
+</header>
+<main>
+<section class="visor">
+  <div class="cabeza">
+    <h1>Altavista</h1>
+    <script>
+      (() => { // el título ya lleva su nombre antes de pintarse, para que la transición lo reconozca
+        const N = { buenaventura: 'Buenaventura', 'sol-naciente': 'Sol Naciente', andenes: 'Andenes' }, p = new URLSearchParams(location.search).get('p'), k = N[p] ? p : 'buenaventura', h = document.querySelector('h1');
+        h.textContent = N[k]; h.style.viewTransitionName = 'p-' + k;
+        document.documentElement.classList.add('js');
+      })();
+    </script>
+    <p id="resumen"></p>
+  </div>
+  <div id="filtros" role="group" aria-label="Resaltar lotes por estado"></div>
+  <div id="maqueta">
+    <div id="lienzo"></div>
+    <p id="pista">Arrastra para girar. Toca un lote para consultarlo.</p>
+    <div id="herramientas">
+      <div id="vistas" role="group" aria-label="Tipo de vista"><button type="button" data-vista="3d" aria-pressed="true">3D</button><button type="button" data-vista="plano" aria-pressed="false">Plano</button></div>
+      <button type="button" id="menos-zoom" aria-label="Alejar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8.5h14v3H3z"/></svg></button>
+      <button type="button" id="mas-zoom" aria-label="Acercar"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 3h3v5.5H17v3h-5.5V17h-3v-5.5H3v-3h5.5z"/></svg></button>
+      <button type="button" id="norte" aria-label="Ver todo el proyecto. La flecha señala el norte"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1l6 17-6-4-6 4z"/></svg></button>
+    </div>
+  </div>
+  <aside id="ficha" aria-live="polite" hidden>
+    <button type="button" id="f-cerrar" aria-label="Cerrar la ficha"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4.7 2.6 10 7.900l5.300-5.300 2.100 2.100-5.300 5.300 5.300 5.300-2.100 2.100-5.300-5.300-5.300 5.300-2.100-2.100 5.300-5.300-5.300-5.300z"/></svg></button>
+    <h2 id="f-titulo" tabindex="-1"></h2>
+    <p id="f-estado"></p>
+    <p id="f-dato"></p>
+    <p id="f-area"></p>
+    <a class="btn btn-oscuro" id="f-wa" target="_blank" rel="noopener" href="#">Consultar por WhatsApp</a>
+    <button type="button" id="f-casa">Ver con una casa de ejemplo</button>
+    <p id="f-nota" hidden>Casa de dos pisos a escala, solo para imaginar el tamaño. No viene con el lote.</p>
+  </aside>
+</section>
+
+<section class="lista-lotes" id="lista">
+  <div class="lista-cabeza">
+    <h2>Lotes disponibles</h2>
+    <p id="fecha"></p>
+    <label for="orden">Ordenar por</label>
+    <select id="orden"><option value="lote">Manzana y lote</option><option value="mayor">Área, de mayor a menor</option><option value="menor">Área, de menor a mayor</option></select>
+  </div>
+  <div>
+    <table>
+      <thead><tr><th scope="col">Lote</th><th scope="col">Área</th><th scope="col">Precio</th><th scope="col"><span class="oculto">Ver en la maqueta</span></th></tr></thead>
+      <tbody id="filas"></tbody>
+    </table>
+    <button type="button" class="btn btn-oscuro" id="mas" hidden></button>
+  </div>
+</section>
+
+<nav id="otros" aria-label="Otros proyectos"></nav>
+</main>
+<footer class="pie">
+  <div class="pie-fila">
+    <p class="lugares">Anta, Cusco<br>Perú<br><a id="tel" target="_blank" rel="noopener" href="#"></a></p>
+    <nav aria-label="Pie"><a href="index.html#compra">La compra</a><a href="index.html#papeles">Papeles</a><a href="index.html#preguntas">Preguntas</a></nav>
+    <p><a class="btn" id="wa-general" target="_blank" rel="noopener" href="#">Consultar por WhatsApp</a></p>
+  </div>
+  <p class="legal"><span>© 2026 Altavista Proyecto S.A.C.</span><a href="index.html">Volver al inicio</a></p>
+  <p class="nombre" aria-hidden="true">Altavista</p>
+</footer>
+<noscript><p style="padding:2rem">Para ver los lotes en 3D activa JavaScript en tu navegador.</p></noscript>
+<script src="config.js"></script>
+<script>document.write('<script src="datos/lotes.js?' + Date.now() + '"><\/script>')</script>
+<script src="datos/planos.js"></script>
+<script src="js/comun.js"></script>
+<script src="js/three.min.js"></script>
+<script src="js/visor3d.js"></script>
+<script src="js/proyecto.js"></script>
+</body>
+</html>

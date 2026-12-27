@@ -1,0 +1,79 @@
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const numero = String((window.ALTAVISTA || {}).whatsapp || '').replace(/\D/g, '');
+  const enlace = (a) => { a.href = `https://wa.me/${numero}?text=${encodeURIComponent(a.dataset.wa)}`; a.target = '_blank'; a.rel = 'noopener'; };
+  document.querySelectorAll('[data-wa]').forEach(enlace);
+  if (!numero) console.warn('Altavista: falta el número de WhatsApp en config.js');
+
+  // Lotes disponibles de cada proyecto
+  if (window.LOTES) document.querySelectorAll('[data-libres]').forEach((p) => {
+    const l = window.LOTES.proyectos[p.dataset.libres].lotes, n = window.AV.contar(l).disponible;
+    const poner = (v) => { p.textContent = n ? `${v} de ${Object.keys(l).length} lotes disponibles` : 'Todos los lotes están separados'; };
+    poner(n); p.contar = () => { // cuenta hasta el número real cuando la franja entra en pantalla
+      if (!n || !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+      const t0 = performance.now(), paso = (t) => { const k = Math.min(1, Math.max(0, (t - t0 - 250) / 1100)); poner(Math.round(n * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(paso); };
+      requestAnimationFrame(paso);
+    };
+  });
+
+  // Precio desde el que se vende en cada proyecto
+  if (window.LOTES) {
+    const P = Object.values(window.LOTES.proyectos).filter((p) => p.desde).sort((a, b) => a.desde - b.desde), S = window.AV.soles;
+    document.querySelectorAll('[data-desde]').forEach((e) => { const p = window.LOTES.proyectos[e.dataset.desde]; if (p.desde && window.AV.contar(p.lotes).disponible) e.textContent = `Lotes desde ${S(p.desde)}`; else e.remove(); });
+    const t = P.map((p) => `${p.nombre} desde ${S(p.desde)}`); $('#desde-todos').textContent = t.length ? `${t.join(', ').replace(/, ([^,]*,\d{3})$/, ' y $1')}.` : '';
+  }
+
+  // Lote a escala: 1 unidad del dibujo = 1 metro
+  const frente = $('#frente'), fondo = $('#fondo'), lote = $('#r-lote'), cancha = $('#r-cancha'), proyecto = $('#proyecto');
+  const pintar = () => {
+    const f = +frente.value, l = +fondo.value, m2 = f * l, veces = m2 / 162;
+    $('#o-frente').textContent = `${f} m`;
+    $('#o-fondo').textContent = `${l} m`;
+    $('#area').textContent = m2;
+    lote.style.transform = `scale(${l / 30}, ${f / 15})`;
+    cancha.style.transform = `translate(${Math.max(0, (l - 18) / 2)}px, 3.5px)`;
+    $('#comparacion').textContent =
+      veces < 0.6 ? 'Es cerca de la mitad de una cancha de vóley.' :
+      veces < 0.93 ? 'Es un poco menos que una cancha de vóley.' :
+      veces <= 1.07 ? 'Es casi lo mismo que una cancha de vóley.' :
+      veces < 1.75 ? `Es ${veces.toFixed(1)} veces una cancha de vóley.` :
+      `Son ${veces.toFixed(1)} canchas de vóley.`;
+    $('#plano').setAttribute('aria-label', `Plano a escala de un lote de ${f} por ${l} metros junto a la calle`);
+    const wa = $('#wa-lote');
+    wa.dataset.wa = `Hola Altavista, busco un lote de ${f} m de frente por ${l} m de fondo (${m2} m²) en ${proyecto.value ? 'el proyecto ' + proyecto.value : 'Anta'}. ¿Qué tienen disponible?`;
+    enlace(wa);
+  };
+  frente.addEventListener('input', pintar);
+  fondo.addEventListener('input', pintar);
+  proyecto.addEventListener('change', pintar);
+  pintar();
+
+  // Menú del celular: se cierra al elegir, con Escape o al tocar fuera
+  const menu = $('.menu');
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) menu.open = false; });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); } });
+
+  // Entradas, una sola vez
+  document.querySelectorAll('.hoja li').forEach((li, i) => li.style.setProperty('--n', i));
+  const piezas = document.querySelectorAll('[data-reveal],[data-open],.proy,.hoja');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); e.target.querySelector?.('.libres')?.contar?.(); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+    piezas.forEach((p) => io.observe(p));
+  } else piezas.forEach((p) => p.classList.add('is-in'));
+
+  // El trazo del logo avanza con el scroll y termina en casa
+  const trazo = $('#trazo'), seccion = $('.compra');
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    let pendiente = false;
+    const dibujar = () => {
+      pendiente = false;
+      const r = seccion.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height * 0.8)));
+      trazo.style.strokeDashoffset = 1 - p;
+    };
+    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(dibujar); } }, { passive: true });
+    addEventListener('resize', dibujar);
+    dibujar();
+  }
+})();

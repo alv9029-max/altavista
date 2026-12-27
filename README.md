@@ -1,0 +1,12 @@
+# Altavista
+
+Página web de Altavista Proyecto S.A.C., lotes en Anta, Cusco.
+
+Es una web estática: se abre `index.html` y no necesita instalación.
+
+- `index.html`: portada
+- `proyecto.html`: maqueta 3D y lotes de cada proyecto
+- `datos/lotes.js`: estado de cada lote (disponible, reservado o vendido)
+- `config.js`: número de WhatsApp
+
+La maqueta usa [three.js](https://threejs.org) (licencia MIT). Las fotos de Anta y sus licencias figuran en el pie de la portada.
