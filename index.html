@@ -34,7 +34,7 @@
     <a href="#proyectos">Proyectos</a><a href="#lote">Tu lote</a>
     <a href="#anta">Anta</a>
     <a href="#compra">La compra</a>
-    <a href="#preguntas">Preguntas</a>
+    <a href="#preguntas">Preguntas</a><a href="#llegar">Cómo llegar</a>
   </nav>
   <details class="menu">
     <summary>Menú</summary>
@@ -43,7 +43,7 @@
       <a href="#anta">Anta</a>
       <a href="#compra">La compra</a>
       <a href="#papeles">Papeles</a>
-      <a href="#preguntas">Preguntas</a>
+      <a href="#preguntas">Preguntas</a><a href="#llegar">Cómo llegar</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </details>
@@ -180,6 +180,25 @@
   </div>
 </section>
 
+<section class="llegar" id="llegar" data-ruta="oficina">
+  <div class="llegar-mapa">
+    <canvas role="img" aria-label="Mapa del camino desde Cusco hasta la oficina de Altavista en Izcuchaca, pasando por Poroy, Cachimayo y Pucyura"></canvas>
+    <div class="llegar-google" hidden></div>
+  </div>
+  <div class="llegar-pie">
+    <div>
+      <h2 data-reveal>Cómo llegar</h2>
+      <p data-reveal style="--d:80ms">Nuestra oficina está en Izcuchaca, Anta, a unos <b>22 km</b> de la Plaza de Armas del Cusco.</p>
+    </div>
+    <div class="llegar-acciones" data-reveal style="--d:160ms">
+      <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=-13.4636422,-72.1463206">Abrir ruta en Google Maps</a>
+      <button type="button" class="enlace" data-satelite aria-pressed="false">Ver satélite</button>
+      <button type="button" class="enlace" data-repetir>Ver el recorrido</button>
+    </div>
+  </div>
+  <p class="llegar-credito">Mapa: datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+</section>
+
 <section class="contacto" id="contacto">
   <h2 data-reveal>Ven a ver tu lote</h2>
   <div class="contacto-fila">
@@ -192,7 +211,7 @@
 <footer class="pie">
   <div class="pie-fila">
     <p class="lugares">Anta, Cusco<br>Perú</p>
-    <nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#lote">Tu lote</a><a href="#anta">Anta</a><a href="#compra">La compra</a><a href="#papeles">Papeles</a><a href="#preguntas">Preguntas</a></nav>
+    <nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#lote">Tu lote</a><a href="#anta">Anta</a><a href="#compra">La compra</a><a href="#papeles">Papeles</a><a href="#preguntas">Preguntas</a><a href="#llegar">Cómo llegar</a></nav>
     <details class="creditos"><summary>Créditos de las fotos</summary>
       <p>Portada: <a href="https://commons.wikimedia.org/w/index.php?curid=143382570">Mollepata, 2023 (07)</a>, Draceane, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Huarocondo: <a href="https://commons.wikimedia.org/w/index.php?curid=61681686">PeruRail ALCo DL535B Poroy - Ollantaytambo</a>, Kabelleger / David Gubler, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zurite: <a href="https://commons.wikimedia.org/w/index.php?curid=191583142">Distrito de Zurite</a>, Advqm, CC0. Chinchaypujio: <a href="https://commons.wikimedia.org/w/index.php?curid=81334191">Chinchaypujio as seen from Qollmay</a>, Tobias Deml, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Vía Wikimedia Commons, con recorte y ajuste de color bajo la misma licencia.</p>
     </details>
@@ -206,5 +225,7 @@
 <script src="main.js"></script>
 <script src="datos/planos.js" defer></script>
 <script src="js/maquetas.js" defer></script>
+<script src="datos/ubicaciones.js" defer></script>
+<script src="js/ruta.js" defer></script>
 </body>
 </html>
