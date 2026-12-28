@@ -17,6 +17,15 @@
   $('#tel').textContent = celular; $('#tel').href = general.href;
   $('#otros').innerHTML = Object.keys(todos).filter((k) => k !== clave).map((k) => { const n = contar(todos[k].lotes).disponible; return `<a class="otro otro-${k}" href="proyecto.html?p=${k}"><strong style="view-transition-name:p-${k}">${todos[k].nombre}</strong><span>${n} lotes disponibles${n && todos[k].desde ? `, desde ${soles(todos[k].desde)}` : ''}</span></a>`; }).join('');
 
+  // Cómo llegar: js/ruta.js dibuja el camino del proyecto abierto
+  const lugar = window.UBICACIONES?.[clave];
+  if (lugar) {
+    $('#llegar').dataset.ruta = clave; $('#l-texto').innerHTML = lugar.texto;
+    $('#llegar canvas').setAttribute('aria-label', `Mapa del camino desde Cusco hasta el proyecto ${datos.nombre}, pasando por Izcuchaca`);
+    $('#l-ruta').href = `https://www.google.com/maps/dir/?api=1&destination=${lugar.en[1]},${lugar.en[0]}`;
+    $('#l-visita').href = wa(`Hola Altavista, quiero visitar el proyecto ${datos.nombre}. ¿Qué día pueden recibirme?`);
+  } else { $('#llegar').remove(); $('.ir-llegar').remove(); }
+
   // Filtros por estado, que también son la leyenda de colores
   $('#filtros').innerHTML = ESTADOS.map((e) => `<button type="button" data-estado="${e}" aria-pressed="false"><i></i>${PLURAL[e]} <b>${cuenta[e]}</b></button>`).join('');
   $('#filtros').addEventListener('click', (ev) => {

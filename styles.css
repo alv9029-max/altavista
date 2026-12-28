@@ -203,6 +203,8 @@ summary::-webkit-details-marker{display:none}
 .llegar-pie{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem 4rem;padding:0 var(--margen);pointer-events:none}
 .llegar-pie a,.llegar-pie button{pointer-events:auto}
 .llegar-pie p{margin-top:1rem;font-size:var(--t-medio);font-weight:500;line-height:1.35;max-width:30ch}
+.llegar-pie .llegar-otros{font-size:var(--t-base);max-width:none}
+.llegar-otros a{display:inline-block;font-weight:600;padding:.5rem 0;margin-left:.75rem;text-underline-offset:.25em}
 .llegar-pie b{font-weight:600;white-space:nowrap}
 .llegar-acciones{display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap}
 button.enlace{font:600 var(--t-base)/1.55 var(--texto);color:inherit;background:none;border:0;padding-inline:0;cursor:pointer}

@@ -44,6 +44,7 @@
       })();
     </script>
     <p id="resumen"></p>
+    <a class="ir-llegar" href="#llegar">Cómo llegar</a>
   </div>
   <div id="filtros" role="group" aria-label="Resaltar lotes por estado"></div>
   <div id="maqueta">
@@ -84,12 +85,32 @@
   </div>
 </section>
 
+<section class="llegar" id="llegar">
+  <div class="llegar-mapa">
+    <canvas role="img"></canvas>
+    <div class="llegar-google" hidden></div>
+  </div>
+  <div class="llegar-pie">
+    <div>
+      <h2>Cómo llegar</h2>
+      <p id="l-texto"></p>
+    </div>
+    <div class="llegar-acciones">
+      <a class="btn" id="l-ruta" target="_blank" rel="noopener" href="#">Abrir ruta en Google Maps</a>
+      <a class="enlace" id="l-visita" target="_blank" rel="noopener" href="#">Pedir una visita</a>
+      <button type="button" class="enlace" data-satelite aria-pressed="false">Ver satélite</button>
+      <button type="button" class="enlace" data-repetir>Ver el recorrido</button>
+    </div>
+  </div>
+  <p class="llegar-credito">Mapa: datos de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+</section>
+
 <nav id="otros" aria-label="Otros proyectos"></nav>
 </main>
 <footer class="pie">
   <div class="pie-fila">
     <a class="brand" href="index.html" aria-label="Altavista Proyecto S.A.C., inicio"><svg aria-hidden="true"><use href="#marca"/></svg><span>Altavista<small>Proyecto S.A.C.</small></span></a>
-    <nav aria-label="Pie"><a href="index.html#compra">La compra</a><a href="index.html#papeles">Papeles</a><a href="index.html#preguntas">Preguntas</a><a href="index.html#llegar">Cómo llegar</a></nav>
+    <nav aria-label="Pie"><a href="index.html#compra">La compra</a><a href="index.html#papeles">Papeles</a><a href="index.html#preguntas">Preguntas</a><a href="#llegar">Cómo llegar</a></nav>
     <div class="pie-contacto"><a id="tel" target="_blank" rel="noopener" href="#"></a><a class="btn" id="wa-general" target="_blank" rel="noopener" href="#">Consultar por WhatsApp</a></div>
   </div>
   <div class="legal"><p>© 2026 Altavista Proyecto S.A.C.<br>Izcuchaca, Anta, Cusco</p></div>
@@ -101,6 +122,8 @@
 <script src="js/comun.js"></script>
 <script src="js/three.min.js"></script>
 <script src="js/visor3d.js"></script>
+<script src="datos/ubicaciones.js"></script>
 <script src="js/proyecto.js"></script>
+<script src="js/ruta.js"></script>
 </body>
 </html>
