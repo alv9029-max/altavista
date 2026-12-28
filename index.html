@@ -97,7 +97,7 @@
 </section>
 
 <section class="familia">
-  <div class="familia-foto" data-open><img src="img/familia-altavista.jpg" width="596" height="473" loading="lazy" alt="Familia sonriente en un camino entre cerros andinos"></div>
+  <div class="familia-foto"><img src="img/familia-altavista.jpg" width="596" height="473" alt="Familia sonriente en un camino entre cerros andinos"></div>
   <div class="familia-texto">
     <h2 data-reveal>Caminamos contigo</h2>
     <p class="statement" data-reveal style="--d:80ms">Un terreno se compra una vez y se queda en la familia. Por eso lo recorremos juntos antes de hablar de firmas.</p>
@@ -106,20 +106,8 @@
 </section>
 
 <section class="lote" id="lote">
-  <div class="lote-panel">
-    <h2 data-reveal>Mira tu lote a escala</h2>
-    <p data-reveal style="--d:80ms">Mueve el frente y el fondo. El dibujo guarda la proporción real.</p>
-    <form class="medidas" data-reveal style="--d:160ms">
-      <label for="proyecto">Proyecto</label>
-      <select id="proyecto"><option value="">Aún no lo decido</option><option>Buenaventura</option><option>Sol Naciente</option><option>Andenes</option></select>
-      <label for="frente">Frente <output id="o-frente" for="frente">8 m</output></label>
-      <input id="frente" type="range" min="6" max="15" step="1" value="8">
-      <label for="fondo">Fondo <output id="o-fondo" for="fondo">20 m</output></label>
-      <input id="fondo" type="range" min="12" max="30" step="1" value="20">
-    </form>
-  </div>
-  <div class="lote-plano" data-reveal style="--d:120ms">
-    <p class="area" aria-live="polite"><span id="area">160</span> m²</p>
+  <div class="lote-escena">
+    <div class="escena" data-escena="lote"><canvas role="img" aria-label="Maqueta a escala de tu lote junto a la calle, con un auto y árboles"></canvas></div>
     <svg id="plano" viewBox="-5 0 36 16" role="img" aria-label="Plano a escala de un lote de 8 por 20 metros junto a la calle">
       <rect x="-5" y="0" width="4.200" height="16" fill="#cfcaea"/>
       <g fill="#1b1642"><rect x="-3.900" y="9.500" width="1.800" height="4.300" rx=".5"/><rect x="-3.650" y="10.700" width="1.300" height=".8" rx=".2" fill="#b8ff4d"/></g>
@@ -127,8 +115,22 @@
       <rect id="r-lote" width="30" height="15" y=".5" fill="#403299"/>
       <g id="r-cancha"><rect width="18" height="9" fill="#fff" fill-opacity=".22"/><path d="M0 0H18V9H0ZM9 0V9M6 0V9M12 0V9" fill="none" stroke="#fff" stroke-width=".12"/></g>
     </svg>
-    <p class="lectura"><span id="comparacion">Es casi lo mismo que una cancha de vóley.</span> La cancha dibujada mide 18 por 9 metros y el auto, 4,3 metros de largo.</p>
+    <div class="lote-ver" role="group" aria-label="Qué mostrar sobre el lote"><button type="button" data-ver="casa" aria-pressed="true">Con casa</button><button type="button" data-ver="cancha" aria-pressed="false">Con cancha de vóley</button></div>
+  </div>
+  <div class="lote-panel">
+    <h2 data-reveal>Mira tu lote a escala</h2>
+    <p class="area" aria-live="polite"><span id="area">160</span> m²</p>
+    <p class="lectura"><span id="comparacion">Es casi lo mismo que una cancha de vóley.</span></p>
+    <form class="medidas">
+      <label for="proyecto">Proyecto</label>
+      <select id="proyecto"><option value="">Aún no lo decido</option><option>Buenaventura</option><option>Sol Naciente</option><option>Andenes</option></select>
+      <label for="frente">Frente <output id="o-frente" for="frente">8 m</output></label>
+      <input id="frente" type="range" min="6" max="15" step="1" value="8">
+      <label for="fondo">Fondo <output id="o-fondo" for="fondo">20 m</output></label>
+      <input id="fondo" type="range" min="12" max="30" step="1" value="20">
+    </form>
     <a class="btn btn-oscuro" id="wa-lote" data-wa="Hola Altavista, busco un lote de 8 m de frente por 20 m de fondo (160 m²) en Anta. ¿Qué tienen disponible?" href="https://wa.me/51915032893">Consultar por un lote así</a>
+    <p class="nota">La casa es un ejemplo para imaginar el tamaño. No viene con el lote.</p>
   </div>
 </section>
 
@@ -136,47 +138,56 @@
   <div class="anta-texto">
     <h2 data-reveal>Así es Anta</h2>
     <p data-reveal style="--d:80ms">Una pampa ancha rodeada de cerros, al oeste de la ciudad del Cusco. La provincia tiene nueve distritos: Anta, Ancahuasi, Cachimayo, Chinchaypujio, Huarocondo, Limatambo, Mollepata, Pucyura y Zurite.</p>
+    <div class="anta-mandos"><button type="button" data-mover="-1" aria-label="Fotos anteriores"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 3 5.500 10l7 7"/></svg></button><button type="button" data-mover="1" aria-label="Más fotos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 3l7 7-7 7"/></svg></button></div>
   </div>
-  <div class="banda">
-    <figure data-open><div><img src="img/anta-huarocondo.webp" width="1800" height="1111" loading="lazy" alt="Tren azul que recorre la quebrada de Huarocondo entre cerros"></div><figcaption><strong>Huarocondo</strong> El tren que baja hacia Ollantaytambo</figcaption></figure>
-    <figure data-open style="--d:90ms"><div><img src="img/anta-zurite.webp" width="1400" height="787" loading="lazy" alt="La pampa de Anta vista desde Zurite, con cerros al fondo"></div><figcaption><strong>Zurite</strong> La pampa de Anta</figcaption></figure>
-    <figure data-open style="--d:180ms"><div><img src="img/anta-chinchaypujio.webp" width="1400" height="920" loading="lazy" alt="El pueblo de Chinchaypujio entre chacras, visto desde lo alto"></div><figcaption><strong>Chinchaypujio</strong> El pueblo entre sus chacras</figcaption></figure>
-  </div>
+  <ul class="tira" tabindex="0" aria-label="Fotos de la provincia de Anta">
+    <li class="f-huarocondo"><figure><div><img src="img/anta-huarocondo.webp" width="1800" height="1111" loading="lazy" alt="Tren azul que recorre la quebrada de Huarocondo entre cerros"></div><figcaption><strong>Huarocondo</strong> El tren que baja hacia Ollantaytambo</figcaption></figure></li>
+    <li class="f-huaypo"><figure><div><img src="img/anta-huaypo.webp" width="1100" height="1100" loading="lazy" alt="Agua azul de la laguna Huaypo con chacras en la otra orilla"></div><figcaption><strong>Laguna Huaypo</strong> A pocos kilómetros de Izcuchaca</figcaption></figure></li>
+    <li class="f-zurite"><figure><div><img src="img/anta-zurite.webp" width="1400" height="787" loading="lazy" alt="La pampa de Anta vista desde Zurite, con cerros al fondo"></div><figcaption><strong>Zurite</strong> La pampa de Anta</figcaption></figure></li>
+    <li class="f-mollepata"><figure><div><img src="img/anta-mollepata.webp" width="1200" height="1160" loading="lazy" alt="Cerro Tillka con andenes en la cima y valles al fondo"></div><figcaption><strong>Mollepata</strong> El cerro Tillka</figcaption></figure></li>
+    <li class="f-chinchaypujio"><figure><div><img src="img/anta-chinchaypujio.webp" width="1400" height="920" loading="lazy" alt="El pueblo de Chinchaypujio entre chacras, visto desde lo alto"></div><figcaption><strong>Chinchaypujio</strong> El pueblo entre sus chacras</figcaption></figure></li>
+  </ul>
 </section>
 
 <section class="compra" id="compra">
-  <div class="compra-izq">
+  <div class="compra-fija">
     <h2 data-reveal>De la visita a la escritura</h2>
-    <p data-reveal style="--d:80ms">Este es el camino completo y el lugar donde ocurre cada paso. Vamos contigo en todos.</p>
-    <svg class="trazo" viewBox="122 76 256 292" aria-hidden="true"><path id="trazo" pathLength="1" d="M251.500 318V274.500H195A27 27 0 0 0 168 301.500V347.500H279A23 23 0 0 0 302 324.500V226H152Q136 224 146 209L232 105 335 226H296"/></svg>
+    <div class="escena" data-escena="compra"><canvas role="img" aria-label="Maqueta de una cuadra donde un lote se elige, se mide, se revisa en el plano y termina con una casa"></canvas></div>
   </div>
-  <div class="pasos">
-    <div data-reveal><h3>Primero</h3><ul><li>Nos cuentas qué buscas <b>WhatsApp</b></li><li>Eliges día para visitar <b>WhatsApp</b></li></ul></div>
-    <div data-reveal><h3>En la visita</h3><ul><li>Recorremos el lote <b>Anta</b></li><li>Medimos los linderos <b>Anta</b></li></ul></div>
-    <div data-reveal><h3>Antes de firmar</h3><ul><li>Revisas la partida registral <b>Sunarp</b></li><li>Confirmas la zonificación <b>Municipalidad</b></li></ul></div>
-    <div data-reveal><h3>Al cerrar</h3><ul><li>Firmas la escritura pública <b>Notaría</b></li><li>Se inscribe la compra a tu nombre <b>Sunarp</b></li></ul></div>
-  </div>
+  <ol class="pasos">
+    <li><h3>Nos escribes</h3><p>Nos cuentas qué buscas y eliges el día de tu visita. Todo por WhatsApp.</p></li>
+    <li><h3>Recorremos el lote</h3><p>Vamos juntos a Anta, caminamos el terreno y medimos los linderos.</p></li>
+    <li><h3>Revisas los papeles</h3><p>Miras la partida registral en Sunarp y confirmas la zonificación en la municipalidad.</p></li>
+    <li><h3>Firmas y es tuyo</h3><p>Firmas la escritura pública en la notaría y la compra se inscribe a tu nombre en Sunarp.</p></li>
+  </ol>
 </section>
 
 <section class="papeles" id="papeles">
-  <h2 data-reveal>Pide estos papeles</h2>
-  <p class="papeles-intro" data-reveal style="--d:80ms">Pídelos siempre, a cualquiera que te venda un terreno. A nosotros también.</p>
-  <div class="columnas">
-    <div data-reveal><h3>Del terreno</h3><ul><li>Copia literal de la partida registral</li><li>Plano de ubicación y plano perimétrico</li><li>Certificado de búsqueda catastral</li></ul><p>Dicen dónde empieza, dónde termina y a quién pertenece.</p></div>
-    <div data-reveal style="--d:80ms"><h3>De quien vende</h3><ul><li>DNI o RUC del propietario</li><li>Vigencia de poder, si firma otra persona</li><li>Impuesto predial al día</li></ul><p>Confirman que quien firma puede vender.</p></div>
-    <div data-reveal style="--d:160ms"><h3>De lo que puedes hacer</h3><ul><li>Certificado de zonificación y vías</li><li>Acceso y servicios disponibles</li><li>Cargas o gravámenes inscritos</li></ul><p>Aclaran si puedes construir y si hay deudas sobre el lote.</p></div>
+  <div class="papeles-cab">
+    <h2 data-reveal>Pide estos papeles</h2>
+    <div data-reveal style="--d:80ms"><p>Pídelos siempre, a cualquiera que te venda un terreno. A nosotros también: marca los que quieras ver.</p>
+    <a class="btn btn-oscuro" id="wa-papeles" data-wa="Hola Altavista, quiero ver los papeles de un lote antes de comprar." href="https://wa.me/51915032893">Pedir los papeles</a></div>
+  </div>
+  <div class="hojas">
+    <article class="hoja h-1" data-reveal><div class="hoja-dibujo"><svg id="hoja-plano" aria-hidden="true"></svg></div><div><h3>Del terreno</h3><p>Dicen dónde empieza, dónde termina y a quién pertenece.</p><ul><li><label><input type="checkbox" value="Copia literal de la partida registral"><span>Copia literal de la partida registral</span></label></li><li><label><input type="checkbox" value="Plano de ubicación y plano perimétrico"><span>Plano de ubicación y plano perimétrico</span></label></li><li><label><input type="checkbox" value="Certificado de búsqueda catastral"><span>Certificado de búsqueda catastral</span></label></li></ul></div></article>
+    <article class="hoja h-2" data-reveal><div class="hoja-dibujo"><svg viewBox="0 0 240 110" aria-hidden="true"><path d="M12 74C34 14 58 8 54 44S30 98 46 84 84 34 92 46 78 82 92 78s22-36 32-30-10 32 4 28 20-26 30-22-4 24 10 20 18-14 34-18" fill="none" stroke="#403299" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 100H202" stroke="#cfcaea" stroke-width="4"/><circle cx="200" cy="44" r="30" fill="#ff9ac8"/><path d="M186 45l10 10 19-21" fill="none" stroke="#1b1642" stroke-width="6"/></svg></div><div><h3>De quien vende</h3><p>Confirman que quien firma puede vender.</p><ul><li><label><input type="checkbox" value="DNI o RUC del propietario"><span>DNI o RUC del propietario</span></label></li><li><label><input type="checkbox" value="Vigencia de poder, si firma otra persona"><span>Vigencia de poder, si firma otra persona</span></label></li><li><label><input type="checkbox" value="Impuesto predial al día"><span>Impuesto predial al día</span></label></li></ul></div></article>
+    <article class="hoja h-3" data-reveal><div class="hoja-dibujo"><svg viewBox="0 0 240 110" aria-hidden="true"><g><path fill="#403299" d="M0 0h70v48H0zM78 0h50v48H78z"/><path fill="#ff9ac8" d="M136 0h104v30H136z"/><path fill="#7fbf2e" d="M136 38h104v72H176z"/><path fill="#cfcaea" d="M0 56h70v54H0z"/><path fill="#b8ff4d" d="M78 56h50l32 54H78z"/></g></svg></div><div><h3>De lo que puedes hacer</h3><p>Aclaran si puedes construir y si hay deudas sobre el lote.</p><ul><li><label><input type="checkbox" value="Certificado de zonificación y vías"><span>Certificado de zonificación y vías</span></label></li><li><label><input type="checkbox" value="Acceso y servicios disponibles"><span>Acceso y servicios disponibles</span></label></li><li><label><input type="checkbox" value="Cargas o gravámenes inscritos"><span>Cargas o gravámenes inscritos</span></label></li></ul></div></article>
   </div>
 </section>
 
 <section class="preguntas" id="preguntas">
-  <h2 data-reveal>Antes de comprar</h2>
+  <div class="preguntas-cab">
+    <h2 data-reveal>Antes de comprar</h2>
+    <p data-reveal style="--d:80ms">Si tu duda no está aquí, pregúntanos y te respondemos por WhatsApp.</p>
+    <a class="btn btn-oscuro" data-wa="Hola Altavista, tengo una pregunta antes de comprar un lote." href="https://wa.me/51915032893">Hacer una pregunta</a>
+  </div>
   <div class="lista">
-    <details data-reveal><summary>¿Cuánto cuesta un lote?</summary><p><span id="desde-todos"></span> El precio depende de la ubicación y el área. Escríbenos por WhatsApp y te lo pasamos.</p></details>
-    <details data-reveal><summary>¿Puedo visitar el terreno antes?</summary><p>Sí, y te lo recomendamos. Coordinamos el día por WhatsApp y lo recorremos juntos.</p></details>
-    <details data-reveal><summary>¿Se puede pagar en partes?</summary><p>Las condiciones cambian según el lote. Pregúntanos por el que te interesa y te explicamos sus formas de pago por escrito.</p></details>
-    <details data-reveal><summary>¿Qué diferencia hay entre lote urbano y rústico?</summary><p>El urbano tiene habilitación para construir vivienda. El rústico es de uso agrícola y necesita un trámite de habilitación antes de construir. El certificado de zonificación lo aclara.</p></details>
-    <details data-reveal><summary>¿Qué gastos hay además del precio?</summary><p>Normalmente, los de notaría y los de inscripción en Sunarp. Según el valor de la compra puede corresponder también el impuesto de alcabala, que paga el comprador.</p></details>
-    <details data-reveal><summary>¿Cuándo soy dueño del lote?</summary><p>La escritura pública formaliza la compra y la inscripción en Sunarp la protege frente a terceros. No te quedes solo con un contrato privado.</p></details>
+    <details open><summary>¿Cuánto cuesta un lote?</summary><p><span id="desde-todos"></span> El precio depende de la ubicación y el área. Escríbenos por WhatsApp y te lo pasamos.</p></details>
+    <details><summary>¿Puedo visitar el terreno antes?</summary><p>Sí, y te lo recomendamos. Coordinamos el día por WhatsApp y lo recorremos juntos.</p></details>
+    <details><summary>¿Se puede pagar en partes?</summary><p>Las condiciones cambian según el lote. Pregúntanos por el que te interesa y te explicamos sus formas de pago por escrito.</p></details>
+    <details><summary>¿Qué diferencia hay entre lote urbano y rústico?</summary><p>El urbano tiene habilitación para construir vivienda. El rústico es de uso agrícola y necesita un trámite de habilitación antes de construir. El certificado de zonificación lo aclara.</p></details>
+    <details><summary>¿Qué gastos hay además del precio?</summary><p>Normalmente, los de notaría y los de inscripción en Sunarp. Según el valor de la compra puede corresponder también el impuesto de alcabala, que paga el comprador.</p></details>
+    <details><summary>¿Cuándo soy dueño del lote?</summary><p>La escritura pública formaliza la compra y la inscripción en Sunarp la protege frente a terceros. No te quedes solo con un contrato privado.</p></details>
   </div>
 </section>
 
@@ -215,7 +226,7 @@
     <nav aria-label="Pie"><a href="#proyectos">Proyectos</a><a href="#compra">La compra</a><a href="#papeles">Papeles</a><a href="#preguntas">Preguntas</a><a href="#llegar">Cómo llegar</a></nav>
   </div>
   <div class="legal"><p>© 2026 Altavista Proyecto S.A.C.<br>Izcuchaca, Anta, Cusco</p><details class="creditos"><summary>Créditos de las fotos</summary>
-      <p>Portada: <a href="https://commons.wikimedia.org/w/index.php?curid=143382570">Mollepata, 2023 (07)</a>, Draceane, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Huarocondo: <a href="https://commons.wikimedia.org/w/index.php?curid=61681686">PeruRail ALCo DL535B Poroy - Ollantaytambo</a>, Kabelleger / David Gubler, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zurite: <a href="https://commons.wikimedia.org/w/index.php?curid=191583142">Distrito de Zurite</a>, Advqm, CC0. Chinchaypujio: <a href="https://commons.wikimedia.org/w/index.php?curid=81334191">Chinchaypujio as seen from Qollmay</a>, Tobias Deml, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Contacto: <a href="https://commons.wikimedia.org/w/index.php?curid=192800107">Vista panorámica de la laguna Huaypo</a>, Karina AL1991, CC0. Vía Wikimedia Commons, con recorte y ajuste de color bajo la misma licencia.</p>
+      <p>Portada: <a href="https://commons.wikimedia.org/w/index.php?curid=143382570">Mollepata, 2023 (07)</a>, Draceane, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Huarocondo: <a href="https://commons.wikimedia.org/w/index.php?curid=61681686">PeruRail ALCo DL535B Poroy - Ollantaytambo</a>, Kabelleger / David Gubler, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Zurite: <a href="https://commons.wikimedia.org/w/index.php?curid=191583142">Distrito de Zurite</a>, Advqm, CC0. Chinchaypujio: <a href="https://commons.wikimedia.org/w/index.php?curid=81334191">Chinchaypujio as seen from Qollmay</a>, Tobias Deml, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Laguna Huaypo: <a href="https://commons.wikimedia.org/w/index.php?curid=192800108">Mirada desde la laguna Huaypo</a>, Karina AL1991, CC0. Mollepata: <a href="https://commons.wikimedia.org/w/index.php?curid=184173547">Montaña Tillka 02</a>, Guillermo Carlos Gómez, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Contacto: <a href="https://commons.wikimedia.org/w/index.php?curid=192800107">Vista panorámica de la laguna Huaypo</a>, Karina AL1991, CC0. Vía Wikimedia Commons, con recorte y ajuste de color bajo la misma licencia.</p>
     </details></div>
 </footer>
 <script src="config.js"></script>
@@ -226,5 +237,6 @@
 <script src="js/maquetas.js" defer></script>
 <script src="datos/ubicaciones.js" defer></script>
 <script src="js/ruta.js" defer></script>
+<script src="js/escenas.js" defer></script>
 </body>
 </html>

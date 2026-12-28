@@ -42,6 +42,7 @@
       veces < 1.75 ? `Es ${veces.toFixed(1)} veces una cancha de vóley.` :
       `Son ${veces.toFixed(1)} canchas de vóley.`;
     $('#plano').setAttribute('aria-label', `Plano a escala de un lote de ${f} por ${l} metros junto a la calle`);
+    window.LOTE_MEDIDAS = { f, l }; document.dispatchEvent(new CustomEvent('lote', { detail: window.LOTE_MEDIDAS }));
     const wa = $('#wa-lote');
     wa.dataset.wa = `Hola Altavista, busco un lote de ${f} m de frente por ${l} m de fondo (${m2} m²) en ${proyecto.value ? 'el proyecto ' + proyecto.value : 'Anta'}. ¿Qué tienen disponible?`;
     enlace(wa);
@@ -68,18 +69,14 @@
     piezas.forEach((p) => io.observe(p));
   } else piezas.forEach((p) => p.classList.add('is-in'));
 
-  // El trazo del logo avanza con el scroll y termina en casa
-  const trazo = $('#trazo'), seccion = $('.compra');
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    let pendiente = false;
-    const dibujar = () => {
-      pendiente = false;
-      const r = seccion.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (r.height * 0.8)));
-      trazo.style.strokeDashoffset = 1 - p;
-    };
-    addEventListener('scroll', () => { if (!pendiente) { pendiente = true; requestAnimationFrame(dibujar); } }, { passive: true });
-    addEventListener('resize', dibujar);
-    dibujar();
-  }
+  // Tira de fotos: los botones avanzan una foto
+  const tira = $('.tira'), mandos = document.querySelectorAll('[data-mover]');
+  const topes = () => mandos.forEach((b) => { b.disabled = +b.dataset.mover < 0 ? tira.scrollLeft < 8 : tira.scrollLeft > tira.scrollWidth - tira.clientWidth - 8; });
+  mandos.forEach((b) => b.addEventListener('click', () => tira.scrollBy({ left: +b.dataset.mover * tira.clientWidth * 0.6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+  tira.addEventListener('scroll', topes, { passive: true }); addEventListener('resize', topes); topes();
+
+  // Papeles: el mensaje lleva los que se marcaron
+  const pedirPapeles = $('#wa-papeles'), marcas = [...document.querySelectorAll('.hoja input')];
+  const armar = () => { const n = marcas.filter((c) => c.checked); pedirPapeles.textContent = n.length ? `Pedir ${n.length} ${n.length === 1 ? 'papel' : 'papeles'}` : 'Pedir los papeles'; pedirPapeles.dataset.wa = n.length ? `Hola Altavista, antes de comprar quiero ver estos papeles:\n${n.map((c) => '- ' + c.value).join('\n')}` : 'Hola Altavista, quiero ver los papeles de un lote antes de comprar.'; enlace(pedirPapeles); };
+  marcas.forEach((c) => c.addEventListener('change', armar)); armar();
 })();
