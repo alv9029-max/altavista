@@ -3,9 +3,14 @@
 (() => {
   const AIRE = {
     buenaventura: {
-      nombre: 'Buenaventura', foto: 'img/aire-buenaventura.webp', celular: 'img/aire-buenaventura-celular.webp', giro: 360, alto: 45, bajo: -70, pin: [-12.5, -33.9], vista: [-7, -15],
+      nombre: 'Buenaventura', foto: 'img/aire-buenaventura.webp', celular: 'img/aire-buenaventura-celular.webp', giro: 360, alto: 45, bajo: -70, pin: [-12.5, -33.9], vista: [6, -15],
       alt: 'Vista aérea de Buenaventura: su calle sale de la carretera y alrededor hay campos sembrados y cerros',
       lugares: [['Feria de Inquilpata', '1 km', 178.9, -14.8], ['Colegio N.º 50130', '700 m', -149.3, -19.9], ['Jardín N.º 307', '600 m', -153.3, -27], ['Posta de Conchacalla', '1.2 km', -84.4, -7.6], ['Colegio y posta de Compone', '1.4 km', -10.9, -6.6], ['Izcuchaca', '7 km', 136.7, -2.4], ['Carretera a Abancay', '', -92.6, -41.7]],
+    },
+    'sol-naciente': { // misma foto que Buenaventura: están a unos 350 m
+      nombre: 'Sol Naciente', foto: 'img/aire-buenaventura.webp', celular: 'img/aire-buenaventura-celular.webp', giro: 360, alto: 45, bajo: -70, pin: [30.1, -26.8], vista: [24, -13],
+      alt: 'Vista aérea de Sol Naciente: su calle con la transversal, entre campos verdes y cerros',
+      lugares: [['Feria de Inquilpata', '1.1 km', 178.9, -14.8], ['Colegio N.º 50130', '900 m', -149.3, -19.9], ['Jardín N.º 307', '750 m', -153.3, -27], ['Posta de Conchacalla', '1.6 km', -84.4, -7.6], ['Colegio y posta de Compone', '1.4 km', -10.9, -6.6], ['Izcuchaca', '7 km', 136.7, -2.4], ['Carretera a Abancay', '', -92.6, -41.7]],
     },
     andenes: {
       nombre: 'Andenes', foto: 'img/aire-andenes.webp', celular: 'img/aire-andenes-celular.webp', giro: 252, alto: 46.5, bajo: -49.9, pin: [0, -33.5], vista: [14, -13],
@@ -34,6 +39,7 @@
     texto.textContent = `${d.nombre} y sus alrededores. La foto es de dron, del 26 de diciembre de 2026.`;
     const pin = el(enPortada ? 'a' : 'span', 'aire-pin', d.nombre); if (enPortada) pin.href = 'proyecto.html?p=' + k;
     puntos = [{ e: pin, a: d.pin[0], b: d.pin[1] }];
+    Object.entries(AIRE).forEach(([o, q]) => { if (q === d || q.foto !== d.foto) return; const e = el('a', 'aire-pin', q.nombre); e.href = 'proyecto.html?p=' + o; puntos.push({ e, a: q.pin[0], b: q.pin[1] }); });
     const lista = el('ul', '');
     d.lugares.forEach(([n, km, a, b]) => {
       const e = el('div', 'aire-lugar', `<b>${n}</b>${km ? `<span>a ${km}</span>` : ''}`); e.setAttribute('aria-hidden', 'true');
@@ -112,7 +118,7 @@ float a=(v.x+atan(r.x,r.z))/m.x+.5,b=degrees(atan(r.y,length(r.xz)));c=textureLo
         if (Math.max(foto.naturalWidth, foto.naturalHeight) > gl.getParameter(gl.MAX_TEXTURE_SIZE)) return;
         try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, foto); } catch { return; } // abierta como archivo suelto, queda la foto fija
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, d.giro === 360 ? gl.REPEAT : gl.CLAMP_TO_EDGE);
-        [x, y] = d.vista; vuelo = null; vx = 0; rumbo = 1; listo = true; tela.hidden = capa.hidden = false; foto.setAttribute('aria-hidden', 'true');
+        [x, y] = d.vista; if (marco.clientWidth < marco.clientHeight) x = d.pin[0] + 4; vuelo = null; vx = 0; rumbo = 1; listo = true; tela.hidden = capa.hidden = false; foto.setAttribute('aria-hidden', 'true');
         tela.setAttribute('aria-label', d.alt + '. Usa las flechas del teclado para girar.'); texto.textContent = `Arrastra la foto para mirar alrededor de ${d.nombre}. La tomamos con dron el 26 de diciembre de 2026.`;
         cerca.querySelectorAll('button').forEach((b) => { b.disabled = false; }); medir();
       },
