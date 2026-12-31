@@ -69,11 +69,13 @@
     piezas.forEach((p) => io.observe(p));
   } else piezas.forEach((p) => p.classList.add('is-in'));
 
-  // Tira de fotos: los botones avanzan una foto
-  const tira = $('.tira'), mandos = document.querySelectorAll('[data-mover]');
-  const topes = () => mandos.forEach((b) => { b.disabled = +b.dataset.mover < 0 ? tira.scrollLeft < 8 : tira.scrollLeft > tira.scrollWidth - tira.clientWidth - 8; });
-  mandos.forEach((b) => b.addEventListener('click', () => tira.scrollBy({ left: +b.dataset.mover * tira.clientWidth * 0.6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
-  tira.addEventListener('scroll', topes, { passive: true }); addEventListener('resize', topes); topes();
+  // Tiras que se deslizan (proyectos y fotos de Anta): los botones avanzan una pieza
+  document.querySelectorAll('.carril,.tira').forEach((tira) => {
+    const mandos = tira.closest('section').querySelectorAll('[data-mover]');
+    const topes = () => mandos.forEach((b) => { b.disabled = +b.dataset.mover < 0 ? tira.scrollLeft < 8 : tira.scrollLeft > tira.scrollWidth - tira.clientWidth - 8; });
+    mandos.forEach((b) => b.addEventListener('click', () => tira.scrollBy({ left: +b.dataset.mover * (tira.matches('.carril') ? tira.children[0].offsetWidth + 16 : tira.clientWidth * 0.6), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+    tira.addEventListener('scroll', topes, { passive: true }); addEventListener('resize', topes); topes();
+  });
 
   // Papeles: el mensaje lleva los que se marcaron
   const pedirPapeles = $('#wa-papeles'), marcas = [...document.querySelectorAll('.hoja input')];

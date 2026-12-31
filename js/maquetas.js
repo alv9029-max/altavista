@@ -66,7 +66,7 @@
       const r = Math.min(devicePixelRatio || 1, angosto() ? 2 : 1.75); m.w = Math.round(m.caja.clientWidth * r); m.h = Math.round(m.caja.clientHeight * r); if (!m.w || !m.h) return;
       m.tela.width = m.w; m.tela.height = m.h; m.cam.aspect = m.w / m.h; m.cam.updateProjectionMatrix();
       const alto = m.cam.aspect < 1.05; let az = -m.eje + (alto ? Math.PI / 2 - 0.2 : -0.3); az = Math.atan2(Math.sin(az), Math.cos(az)); if (Math.abs(az) > Math.PI / 2) az -= Math.PI * Math.sign(az);
-      const el = alto ? 0.82 : 0.56, o = m.medio.clone(), X = alto ? [-0.86, 0.86] : [-0.9, 0.9], Y = alto ? [-0.42, 0.56] : [-0.5, 0.5]; let d = m.radio * 4;
+      const el = alto ? 0.82 : 0.78, o = m.medio.clone(), X = alto ? [-0.86, 0.86] : [-0.9, 0.9], Y = [-0.84, 0.8]; let d = m.radio * 4;
       for (let k = 0; k < 60; k++) {
         m.cam.position.copy(orbita(o, d, az, el)); m.cam.lookAt(o); m.cam.updateMatrixWorld();
         const q = m.esq.map((e) => e.clone().project(m.cam)), xs = q.map((e) => e.x), ys = q.map((e) => e.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -79,7 +79,7 @@
     function tamano() { maquetas.forEach(encuadrar); render.setSize(Math.max(...maquetas.map((m) => m.w || 1)), Math.max(...maquetas.map((m) => m.h || 1)), false); mirar(); }
 
     let pedido = false; const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(cuadro); } };
-    function mirar() { maquetas.forEach((m) => { const r = m.caja.getBoundingClientRect(); m.visible = r.bottom > -40 && r.top < innerHeight + 40; m.meta = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); m.dentro = r.top < innerHeight * 0.68; m.nueva = m.nueva || m.visible; }); pedir(); }
+    function mirar() { maquetas.forEach((m) => { const r = m.caja.getBoundingClientRect(); m.visible = r.bottom > -40 && r.top < innerHeight + 40 && r.right > -40 && r.left < innerWidth + 40; m.meta = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height))); m.dentro = r.top < innerHeight * 0.68 && r.left < innerWidth * 0.86; m.nueva = m.nueva || m.visible; }); pedir(); }
     function cuadro(t) {
       pedido = false; let sigue = false;
       maquetas.forEach((m) => {
@@ -96,7 +96,7 @@
       });
       if (sigue) pedir();
     }
-    addEventListener('scroll', mirar, { passive: true });
+    addEventListener('scroll', mirar, { passive: true, capture: true }); // también al deslizar las tarjetas
     let ancho = 0; new ResizeObserver(() => { const n = cajas.map((c) => c.clientWidth + 'x' + c.clientHeight).join(); if (n !== ancho) { ancho = n; tamano(); } }).observe(cajas[0]);
     render.domElement.addEventListener('webglcontextrestored', tamano);
   }

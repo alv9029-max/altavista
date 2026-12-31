@@ -48,42 +48,67 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:mani
 .portada .bar.fija.ver{transform:none}
 .portada h1,.portada h2,.portada h3{font-weight:600}
 
-/* Portada */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--tinta);color:var(--papel)}
+/* Portada: foto de dron, una frase y dos botones */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--tinta);color:var(--papel)}
 .hero-photo{position:absolute;inset:0}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.62) 0,rgb(0 0 0/.42) 42%,rgb(0 0 0/.06) 72%,rgb(0 0 0/.12) 84%,rgb(0 0 0/.52) 100%)} /* taste-skill-ignore: velo neutro sobre foto */
-.hero-row{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;padding:8rem var(--margen) 1.25rem}
-.lead{font-size:var(--t-medio);font-weight:600;line-height:1.3;letter-spacing:-.015em}
-.lead span{display:block}
-.hero h1{letter-spacing:-.05em;position:relative;font-size:var(--t-nombre);line-height:1;text-align:center;white-space:nowrap}
-.mask{display:block;overflow:hidden;height:.98em;line-height:1.08}
-.mask>span{display:block}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgb(0 0 0/.42) 0,rgb(0 0 0/.36) 36%,rgb(0 0 0/0) 64%,rgb(0 0 0/0) 80%,rgb(0 0 0/.34) 100%)} /* taste-skill-ignore: velo neutro sobre foto */
+.hero-text{position:relative;padding:8rem var(--margen) clamp(2.5rem,5.5vw,5rem)}
+.hero h1{font-size:clamp(2.75rem,6.6vw,7rem);letter-spacing:-.045em;line-height:1;text-wrap:balance}
+.lead{font-size:clamp(1.25rem,2vw,1.75rem);font-weight:500;line-height:1.3;letter-spacing:-.015em;margin-top:1.1rem}
+.hero-botones{display:flex;gap:.5rem;margin-top:2rem}
+.btn-claro{background:var(--papel)}
 
-/* Proyectos: las maquetas reales, sobre la noche */
-.proyectos{background:var(--noche);color:var(--papel)}
-.proyectos-intro{display:grid;grid-template-columns:repeat(12,1fr);column-gap:1.5rem;align-items:end;padding:var(--aire) var(--margen) 0}
-.proyectos-intro h2{grid-column:1/8}
-.proyectos-intro>div{grid-column:8/13}
-.leyenda{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.25rem;font-weight:500}
+/* Proyectos: tarjetas grandes que se deslizan, con la maqueta de cada plano */
+.proyectos{background:var(--papel);padding:clamp(3.5rem,5.5vw,6rem) 0}
+.proyectos-intro{display:grid;grid-template-columns:1fr auto;gap:1.25rem 1.5rem;align-items:end;padding:0 var(--margen)}
+.proyectos-nota{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem 2rem}
+.leyenda{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-weight:500}
 .leyenda li{display:flex;align-items:center;gap:.55rem}
 .leyenda i{width:.85rem;height:.85rem;background:#b8ff4d}
 .leyenda [data-e=reservado] i{background:#ff9ac8}.leyenda [data-e=vendido] i{background:#6358b3}
 .leyenda b{font-weight:600}
-.proy{position:relative;overflow:hidden;min-height:clamp(38rem,100svh,60rem);display:flex;flex-direction:column;justify-content:space-between;padding:clamp(3.5rem,7vw,6.5rem) var(--margen) clamp(2.5rem,4vw,4rem)}
-.proy-maqueta{position:absolute;inset:0;cursor:pointer}
+.mandos{display:flex;gap:.25rem}
+.mandos button{width:3.25rem;height:3.25rem;display:grid;place-items:center;border:0;border-radius:0;background:var(--tinta);color:var(--papel);cursor:pointer;transition:background-color 180ms ease,transform 140ms var(--salida)}
+.mandos button:active:not(:disabled){transform:scale(.96)}
+.mandos button:disabled{background:var(--tono);color:#8a86a8;cursor:default}
+.mandos svg{width:1.25rem;fill:currentColor}
+.carril{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--margen);padding:1.5rem var(--margen) 0;scrollbar-width:none}
+.carril::-webkit-scrollbar{display:none}
+.carril:focus-visible{outline-offset:-4px}
+.proy{flex:0 0 clamp(21rem,46vw,54rem);scroll-snap-align:start;display:flex;flex-direction:column;background:var(--noche);color:var(--papel);overflow:hidden}
+.proy-maqueta{display:block;height:clamp(18rem,44svh,34rem);cursor:pointer}
 .proy-maqueta canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 700ms ease}
 .proy-maqueta.lista canvas{opacity:1}
-.proy h3{position:relative;pointer-events:none;width:max-content;font:600 clamp(3rem,7.4vw,7.5rem)/1 var(--display);letter-spacing:-.05em}
-.proy-pie{position:relative;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
-.proy-pie a{pointer-events:auto}
-.desde{font:600 clamp(1.5rem,2.6vw,2.5rem)/1.15 var(--display);letter-spacing:-.03em;margin-bottom:.5rem}
-.libres{font-size:var(--t-medio);font-weight:500;line-height:1.3}
-.proy-acciones{display:flex;align-items:center;gap:1.75rem}
+.proy-cuerpo{flex:1;display:flex;flex-direction:column;gap:.75rem;padding:0 clamp(1.25rem,2.2vw,2.25rem) clamp(1.25rem,2.2vw,2.25rem)}
+.proy h3{width:max-content;font:600 clamp(2.25rem,4vw,4rem)/1 var(--display);letter-spacing:-.045em}
+.desde{font:600 clamp(1.25rem,1.8vw,1.75rem)/1.2 var(--display);letter-spacing:-.03em;margin-bottom:.25rem}
+.libres{font-size:clamp(1.125rem,1.5vw,1.375rem);font-weight:500;line-height:1.3}
+.proy-acciones{display:flex;flex-wrap:wrap;align-items:center;gap:0 1.75rem;margin-top:auto;padding-top:.75rem}
+
+/* Desde el aire: fotos de dron */
+.aire{background:var(--noche);color:var(--papel)}
+.aire-marco{position:relative;height:clamp(26rem,84svh,54rem);overflow:hidden;background:#33422b}
+.aire-tira{position:relative;height:100%}
+.aire-marco img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;user-select:none}
+.es-360 canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.es-360 canvas:active{cursor:grabbing}
+.es-360 canvas:focus-visible{outline-offset:-5px;outline-color:var(--lima)}
+.es-ancha{overflow-x:auto;scrollbar-width:none;cursor:grab}
+.es-ancha::-webkit-scrollbar{display:none}
+.es-ancha:active{cursor:grabbing}
+.es-ancha .aire-tira{width:max-content;min-width:100%}
+.es-ancha img{width:auto;min-width:100%;max-width:none}
+.aire-pin{position:absolute;transform:translate(-50%,calc(-100% - .7rem));background:var(--lima);color:var(--tinta);padding:.55rem .95rem;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+.aire-pin[hidden]{display:none}
+.aire-pin::after{content:"";position:absolute;left:50%;top:100%;translate:-50% -1px;border:.5rem solid transparent;border-top-color:var(--lima);border-bottom:0}
+span.aire-pin{pointer-events:none}
+.aire-pie{display:grid;grid-template-columns:7fr 5fr;gap:1rem 1.5rem;align-items:end;padding:clamp(1.75rem,3vw,3rem) var(--margen) clamp(3rem,5vw,5rem)}
+.aire-pie p{font-size:clamp(1.125rem,1.5vw,1.375rem);line-height:1.4;max-width:38ch}
+
 .enlace{font-weight:600;padding:1rem 0;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em;transition:color 180ms ease,transform 140ms var(--salida)}
 a.enlace{display:inline-block}
 
-/* Familia: foto a sangre y campo lima */
 .concluidos{background:var(--tono);padding:var(--aire) var(--margen)}
 .concluidos-cab{display:grid;grid-template-columns:7fr 5fr;gap:1.5rem;align-items:end;margin-bottom:clamp(3rem,6vw,5.5rem)}
 .concluidos-cab p{font-size:var(--t-medio);font-weight:500;line-height:1.35;max-width:34ch}
@@ -95,6 +120,7 @@ a.enlace{display:inline-block}
 .concluidos .canto{fill:#271d66;stroke:none}
 @media (max-width:760px){.concluidos-cab,.concluidos li{grid-template-columns:1fr}}
 
+/* Familia: foto a sangre y campo lima */
 .familia{display:grid;grid-template-columns:1fr 1fr;background:var(--lima)}
 .familia-foto{overflow:hidden;position:relative;min-height:clamp(30rem,82svh,46rem);background:#7d8c52}
 .familia-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -251,6 +277,9 @@ button.enlace[aria-pressed=true]{color:var(--lima)}
   .btn:hover{background:var(--papel)}
   .enlace:hover{color:var(--lima)}
   .numero a:hover,.pie-contacto #tel:hover{color:var(--lima)}
+  .mandos button:not(:disabled):hover{background:var(--morado)}
+  .btn-claro:hover{background:var(--lima)}
+  .proyectos .btn:hover{background:var(--papel)}
   .btn-oscuro:hover{background:var(--morado)}
   .links a:hover,.pie nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
   .anta-mandos button:not(:disabled):hover,.lote-ver button[aria-pressed=false]:hover{background:var(--tinta);color:var(--papel)}
@@ -263,8 +292,6 @@ button.enlace[aria-pressed=true]{color:var(--lima)}
   .menu summary{list-style:none;cursor:pointer;font-weight:600;padding:.75rem 0 .75rem 1rem}
   .menu nav{position:absolute;right:0;top:100%;min-width:13rem;background:var(--papel);color:var(--tinta);padding:.75rem 0;transform-origin:top right}
   .menu nav a{display:block;padding:.75rem 1.25rem;text-decoration:none;font-weight:500}
-  .proyectos-intro h2,.proyectos-intro>div{grid-column:1/-1}
-  .proyectos-intro>div{margin-top:1.25rem;max-width:56ch}
   .lote{grid-template-columns:1fr;min-height:0}
   .lote-escena{min-height:0;height:min(62svh,36rem)}
   .lote-panel{padding:2.5rem var(--margen) var(--aire)}
@@ -291,16 +318,18 @@ button.enlace[aria-pressed=true]{color:var(--lima)}
 }
 @media (max-width:640px){
   :root{--t-titulo:min(2.375rem,9.4vw)}
-  .proy h3{font-size:min(3rem,13vw)}
   .contacto h2{font-size:min(3rem,12.6vw)}
   .contacto-fila{flex-direction:column;align-items:stretch}
   .pie-contacto{flex-direction:column;align-items:stretch;gap:1rem;width:100%}
-  .proy{min-height:clamp(43rem,100svh,50rem)}
-  .proy-pie{flex-direction:column;align-items:stretch;gap:1.25rem}
+  .proy{flex-basis:calc(100vw - 2*var(--margen) - 1.25rem)}
+  .proy-maqueta{height:min(46svh,22rem)}
   .proy-acciones{flex-direction:column;align-items:stretch;gap:.25rem;text-align:center}
+  .proyectos-intro{grid-template-columns:1fr}.mandos{display:none}
+  .hero-botones{flex-direction:column;align-items:stretch}
+  .hero-text{width:100%}
+  .aire-marco{height:70svh}
+  .aire-pie{grid-template-columns:1fr}
   .enlace{padding:.8rem 0}
-  .hero-row{flex-direction:column;align-items:flex-start;gap:1.25rem}
-  .hero-photo img{object-position:30% 50%}
   .familia{grid-template-columns:1fr}
   .familia-foto{min-height:0;aspect-ratio:1/1}
   .lote-escena{height:56svh}
@@ -316,8 +345,7 @@ button.enlace[aria-pressed=true]{color:var(--lima)}
 }
 
 @media (prefers-reduced-motion:no-preference){
-  .js [data-rise]{opacity:0;transform:translateY(18px);animation:sube 800ms var(--salida) forwards;animation-delay:calc(var(--i)*90ms + 450ms)}
-  .js .mask>span{transform:translateY(104%);animation:sube 1000ms var(--salida) 120ms forwards}
+  .js [data-rise]{opacity:0;transform:translateY(18px);animation:sube 800ms var(--salida) forwards;animation-delay:calc(var(--i)*90ms + 150ms)}
   .hero-photo img{animation:deriva 24s ease-in-out infinite alternate}
   .js [data-reveal]{opacity:0;transform:translateY(24px);transition:opacity 700ms var(--salida) var(--d,0ms),transform 900ms var(--salida) var(--d,0ms)}
   .js [data-open]>:first-child{clip-path:inset(0 0 100% 0);transition:clip-path 1100ms var(--salida) var(--d,0ms)}
@@ -330,18 +358,16 @@ button.enlace[aria-pressed=true]{color:var(--lima)}
 ::view-transition-group(*){animation-duration:620ms;animation-timing-function:cubic-bezier(.22,1,.36,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:320ms}
 @media (prefers-reduced-motion:no-preference){
-  .js .proy h3,.js .proy-pie>*{opacity:0;transform:translateY(28px);transition:opacity 700ms var(--salida),transform 1000ms var(--salida)}
-  .js .proy-pie>*{transition-delay:220ms}.js .proy-pie>:last-child{transition-delay:310ms}
-  .js .proy.is-in h3,.js .proy.is-in .proy-pie>*{opacity:1;transform:none}
+  .js .proy-cuerpo>*{opacity:0;transform:translateY(24px);transition:opacity 700ms var(--salida),transform 900ms var(--salida)}
+  .js .proy-cuerpo>:nth-child(2){transition-delay:90ms}.js .proy-cuerpo>:last-child{transition-delay:170ms}
+  .js .proy.is-in .proy-cuerpo>*{opacity:1;transform:none}
   @supports (animation-timeline:view()){
     /* Las fotos se mueven un poco más lento que la página */
     .hero-photo{animation:lento linear both;animation-timeline:scroll(root);animation-range:0 100svh}
-    .hero h1{animation:asoma linear both;animation-timeline:scroll(root);animation-range:0 70svh}
     .familia-foto img,.contacto-foto img{scale:1.14;animation:paralaje linear both;animation-timeline:view()}
   }
 }
 @keyframes lento{to{translate:0 14%}}
-@keyframes asoma{to{translate:0 -7%}}
 @keyframes paralaje{from{translate:0 -5%}to{translate:0 5%}}
 @media (prefers-reduced-motion:reduce){
   /* Quien pidió menos movimiento ve aparecer el contenido sin desplazamiento */
