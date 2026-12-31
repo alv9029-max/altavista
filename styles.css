@@ -84,6 +84,17 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent;touch-action:mani
 a.enlace{display:inline-block}
 
 /* Familia: foto a sangre y campo lima */
+.concluidos{background:var(--tono);padding:var(--aire) var(--margen)}
+.concluidos-cab{display:grid;grid-template-columns:7fr 5fr;gap:1.5rem;align-items:end;margin-bottom:clamp(3rem,6vw,5.5rem)}
+.concluidos-cab p{font-size:var(--t-medio);font-weight:500;line-height:1.35;max-width:34ch}
+.concluidos ul{display:grid;gap:clamp(3rem,5vw,4.5rem)}
+.concluidos li{display:grid;grid-template-columns:minmax(17rem,4fr) 8fr;gap:1.5rem;align-items:center}
+.concluidos h3{font:600 clamp(1.875rem,3vw,2.75rem)/1.1 var(--display);letter-spacing:-.035em;margin-bottom:.5rem}
+.concluidos svg{width:var(--w);height:auto;overflow:visible}
+.concluidos path{fill:var(--morado);stroke:var(--tono);stroke-width:.45;stroke-linejoin:round}
+.concluidos .canto{fill:#271d66;stroke:none}
+@media (max-width:760px){.concluidos-cab,.concluidos li{grid-template-columns:1fr}}
+
 .familia{display:grid;grid-template-columns:1fr 1fr;background:var(--lima)}
 .familia-foto{overflow:hidden;position:relative;min-height:clamp(30rem,82svh,46rem);background:#7d8c52}
 .familia-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
