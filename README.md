@@ -1,6 +1,6 @@
 # Altavista
 
-Página web de Altavista Proyecto S.A.C., lotes en Anta, Cusco.
+Página web de Altavista Proyectos S.A.C., lotes en Anta, Cusco.
 
 Es una web estática: se abre `index.html` y no necesita instalación.
 
