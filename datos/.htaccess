@@ -1,0 +1,3 @@
+# Los estados que cambia el cliente se suman al abrir la web (panel/lotes.php)
+RewriteEngine On
+RewriteRule ^lotes\.js$ /panel/lotes.php [L]

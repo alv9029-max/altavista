@@ -1,8 +1,11 @@
 # Solo para uso interno: no se publica
 privado/
 planos/
-panel.html
-panel.css
-js/panel.js
+/panel.html
+/panel.css
+/js/panel.js
 .taste-skill/
 Fotos/
+# El código de activación solo va en el ZIP
+panel/activacion.php
+panel/guardado/
